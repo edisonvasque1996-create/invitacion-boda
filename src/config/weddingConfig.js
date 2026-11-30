@@ -6,6 +6,12 @@ export const weddingConfig = {
     initials: 'E & E',
   },
 
+  // Pase personalizado debajo del sobre (soporta ?cupos=X o ?pases=X en la URL)
+  guestPass: {
+    defaultSeats: 2,
+    note: 'Agradecemos confirmar tu asistencia con cariño.',
+  },
+
   // Fecha y hora exacta (Formato ISO para el contador y tarjetas)
   date: {
     iso: '2026-12-11T09:00:00',
@@ -33,6 +39,7 @@ export const weddingConfig = {
 
   // Detalles de la ceremonia y ubicación exacta en Google Maps
   ceremony: {
+    sectionTitle: 'Ceremonia',
     title: 'Ceremonia Civil',
     venue: 'Registro Civil de Pomasqui',
     time: '09:00 a. m.',
@@ -43,13 +50,42 @@ export const weddingConfig = {
       'https://www.google.com/maps?q=-0.0552015,-78.4542821&z=17&output=embed',
   },
 
+  // Itinerario del evento (Ceremonia y Recepción)
+  itinerary: {
+    sectionTitle: 'Recepción',
+    title: 'Itinerario del Evento',
+    subtitle: 'Así celebraremos este día',
+    items: [
+      {
+        step: '01',
+        time: '09:00 a. m.',
+        title: 'Ceremonia Civil',
+        location: 'Registro Civil de Pomasqui',
+        description:
+          'Acompáñanos en este momento tan especial donde formalizaremos nuestra unión.',
+        icon: 'ceremony',
+        mapsUrl: 'https://maps.app.goo.gl/vXp4DZ9YXpb7HS679',
+      },
+      {
+        step: '02',
+        time: 'Posterior a la ceremonia',
+        title: 'Pequeño Brindis y Bocadillos',
+        location:
+          'Nuestro domicilio · Pomasqui, Barrio San José, calle Buen Pastor',
+        description:
+          'Celebraremos juntos con un brindis íntimo y bocadillos para compartir en familia.',
+        icon: 'toast',
+      },
+    ],
+  },
+
   // Código de vestimenta
   dressCode: {
     title: 'Código de Vestimenta',
-    style: 'Formal / Elegante de Día',
+    label: 'Formal · Elegante de Día',
     description:
-      'Sugerimos tonos neutros, tierra o pastel acordes a una ceremonia matutina.',
-    palette: ['#FAF8F5', '#E6DFD3', '#C8B8A6', '#8C8278', '#2C2A29'],
+      'Sugerimos tonos azul marino, azul acero, perla o neutros suaves acordes a una ceremonia matutina.',
+    palette: ['#F8F9FA', '#5B7DB1', '#4A6B9C', '#23354D', '#7A8F6B'],
   },
 
   // Archivos multimedia (ubicados en la carpeta public/)
@@ -57,7 +93,6 @@ export const weddingConfig = {
     heroImage: '/images/portada.png',
     audioFile: '/audio/melodia-boda.mp3',
     // Fotos provisionales conectadas desde public/images/galeria/
-    // Cuando agregues más fotos (ej. foto-2.jpeg), añádelas aquí abajo
     gallery: [
       {
         src: '/images/galeria/foto-1.jpeg',

@@ -1,6 +1,6 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
 
 @layer base {
   html {
@@ -11,25 +11,73 @@
 
   body {
     overflow-x: hidden;
-    background-color: #EDE8E0;
-    color: #2C2A29;
+    background-color: #F2F4F7;
+    color: #2C2C2C;
   }
 }
 
-/* Textura sutil de papel algodón sin imágenes externas */
-.paper-texture {
-  background-color: #FAF8F5;
-  background-image: radial-gradient(rgba(184, 159, 125, 0.08) 1px, transparent 0);
-  background-size: 20px 20px;
+/* Textura sutil de papel satinado blanco seda */
+.silk-paper-texture {
+  background-color: #F8F9FA;
+  background-image:
+    radial-gradient(rgba(74, 107, 156, 0.055) 0.9px, transparent 0),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.7) 0%, rgba(242, 244, 247, 0.45) 50%, rgba(255, 255, 255, 0.7) 100%);
+  background-size: 22px 22px, 100% 100%;
 }
 
-.envelope-texture {
-  background-color: #F2EDE4;
-  background-image: radial-gradient(rgba(110, 104, 98, 0.07) 1px, transparent 0);
-  background-size: 16px 16px;
+.pearl-backdrop-texture {
+  background-color: #F2F4F7;
+  background-image: radial-gradient(rgba(91, 125, 177, 0.07) 1px, transparent 0);
+  background-size: 18px 18px;
 }
 
-/* Soporte 3D real para la solapa del sobre en navegadores móviles (iOS/Android) */
+/* Sobre en azul empolvado con textura de papel fino */
+.envelope-blue-texture {
+  background-color: #4A6B9C;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 0.8px, transparent 0),
+    linear-gradient(155deg, #5B7DB1 0%, #4A6B9C 52%, #3D5B87 100%);
+  background-size: 16px 16px, 100% 100%;
+}
+
+/* Forro interior con patrón floral botánico azul y blanco estilo porcelana */
+.porcelain-lining {
+  background-color: #FFFFFF;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%234A6B9C' stroke-width='0.9' stroke-opacity='0.42'%3E%3Ccircle cx='48' cy='48' r='18' stroke-opacity='0.22'/%3E%3Cpath d='M48 20c4 8 4 16 0 24-4-8-4-16 0-24zM48 52c4 8 4 16 0 24-4-8-4-16 0-24zM20 48c8-4 16-4 24 0-8 4-16 4-24 0zM52 48c8-4 16-4 24 0-8 4-16 4-24 0z' fill='%235B7DB1' fill-opacity='0.14'/%3E%3Cpath d='M28 28c7 3 13 9 16 16-7-3-13-9-16-16zM68 28c-7 3-13 9-16 16 7-3 13-9 16-16zM28 68c7-3 13-9 16-16-7 3-13 9-16 16zM68 68c-7-3-13-9-16-16 7 3 13 9 16 16z' fill='%2323354D' fill-opacity='0.1'/%3E%3Ccircle cx='48' cy='48' r='3.5' fill='%234A6B9C' fill-opacity='0.35'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%235B7DB1' fill-opacity='0.28'/%3E%3Ccircle cx='82' cy='14' r='2' fill='%235B7DB1' fill-opacity='0.28'/%3E%3Ccircle cx='14' cy='82' r='2' fill='%235B7DB1' fill-opacity='0.28'/%3E%3Ccircle cx='82' cy='82' r='2' fill='%235B7DB1' fill-opacity='0.28'/%3E%3Cpath d='M14 26c3-4 6-4 9 0M73 26c3-4 6-4 9 0M14 70c3 4 6 4 9 0M73 70c3 4 6 4 9 0' stroke-opacity='0.32'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+/* Papel vegetal translúcido (vellum) */
+.vellum-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(248, 249, 250, 0.74) 55%,
+    rgba(242, 244, 247, 0.82) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Silueta clásica / escalonada de tarjetería física */
+.stepped-card-clip {
+  clip-path: polygon(
+    16px 0%,
+    calc(100% - 16px) 0%,
+    calc(100% - 16px) 16px,
+    100% 16px,
+    100% calc(100% - 16px),
+    calc(100% - 16px) calc(100% - 16px),
+    calc(100% - 16px) 100%,
+    16px 100%,
+    16px calc(100% - 16px),
+    0% calc(100% - 16px),
+    0% 16px,
+    16px 16px
+  );
+}
+
+/* Soporte 3D real para la solapa del sobre en navegadores móviles */
 .envelope-perspective {
   perspective: 1200px;
   -webkit-perspective: 1200px;
@@ -45,7 +93,7 @@
   -webkit-backface-visibility: hidden;
 }
 
-/* Brillo sutil tipo seda sobre el sello de lacre */
+/* Destello sedoso sobre el sello blanco perla */
 @keyframes waxShimmer {
   0% {
     transform: translateX(-140%) rotate(25deg);
