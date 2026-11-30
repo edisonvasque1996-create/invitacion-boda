@@ -1,15 +1,15 @@
 export const weddingConfig = {
-  // Nombres e iniciales para el sello de lacre
+  // Nombres e iniciales
   couple: {
     partner1: 'Edison',
     partner2: 'Estefy',
     initials: 'E & E',
   },
 
-  // Pase personalizado debajo del sobre (soporta ?cupos=X o ?pases=X en la URL)
+  // Pase personalizado debajo del sobre (soporta ?invitado=Nombre&cupos=2 en la URL)
   guestPass: {
+    defaultGuestName: 'Querido Invitado',
     defaultSeats: 2,
-    note: 'Agradecemos confirmar tu asistencia con cariño.',
   },
 
   // Fecha y hora exacta (Formato ISO para el contador y tarjetas)
@@ -19,16 +19,21 @@ export const weddingConfig = {
     month: 'Diciembre',
     year: '2026',
     dayOfWeek: 'Viernes',
-    time: '09:00 a. m.',
+    time: '09:00 AM',
+    city: 'Quito, Ecuador',
   },
 
-  // Frase romántica principal
+  // Textos de la tarjeta principal
+  hero: {
+    honorText: 'TENEMOS EL HONOR DE INVITARTE A LA BODA DE',
+  },
+
+  // Frase romántica e historia de los novios
   quote: {
     text: '“Elegirnos cada día es la historia más sencilla y hermosa que hemos escrito.”',
     author: 'Nuestra boda civil',
   },
 
-  // Historia breve de los novios
   story: {
     title: 'Nuestra Historia',
     paragraphs: [
@@ -37,32 +42,32 @@ export const weddingConfig = {
     ],
   },
 
-  // Detalles de la ceremonia y ubicación exacta en Google Maps
+  // Detalles de la ceremonia (Registro Civil de Pomasqui, Quito)
   ceremony: {
     sectionTitle: 'Ceremonia',
     title: 'Ceremonia Civil',
     venue: 'Registro Civil de Pomasqui',
-    time: '09:00 a. m.',
-    address: 'Registro Civil de Pomasqui, Quito',
+    time: '09:00 AM',
+    address: 'Registro Civil de Pomasqui · Quito, Ecuador',
     note: 'Agradecemos llegar 15 minutos antes de la hora indicada.',
     mapsUrl: 'https://maps.app.goo.gl/vXp4DZ9YXpb7HS679',
     mapsEmbedUrl:
       'https://www.google.com/maps?q=-0.0552015,-78.4542821&z=17&output=embed',
   },
 
-  // Itinerario del evento (Ceremonia y Recepción)
+  // Itinerario / Recepción (Brindis y bocadillos en Pomasqui, Barrio San José)
   itinerary: {
     sectionTitle: 'Recepción',
-    title: 'Itinerario del Evento',
+    title: 'Brindis y Bocadillos',
     subtitle: 'Así celebraremos este día',
     items: [
       {
         step: '01',
-        time: '09:00 a. m.',
+        time: '09:00 AM',
         title: 'Ceremonia Civil',
-        location: 'Registro Civil de Pomasqui',
+        location: 'Registro Civil de Pomasqui · Quito',
         description:
-          'Acompáñanos en este momento tan especial donde formalizaremos nuestra unión.',
+          'El momento en que formalizamos nuestra unión acompañados de nuestra familia y seres queridos.',
         icon: 'ceremony',
         mapsUrl: 'https://maps.app.goo.gl/vXp4DZ9YXpb7HS679',
       },
@@ -73,7 +78,7 @@ export const weddingConfig = {
         location:
           'Nuestro domicilio · Pomasqui, Barrio San José, calle Buen Pastor',
         description:
-          'Celebraremos juntos con un brindis íntimo y bocadillos para compartir en familia.',
+          'Compartiremos un pequeño brindis y bocadillos para celebrar juntos este gran paso.',
         icon: 'toast',
       },
     ],
@@ -81,18 +86,19 @@ export const weddingConfig = {
 
   // Código de vestimenta
   dressCode: {
+    badge: 'DRESS CODE',
     title: 'Código de Vestimenta',
-    label: 'Formal · Elegante de Día',
+    label: 'FORMAL · ELEGANTE DE DÍA',
     description:
-      'Sugerimos tonos azul marino, azul acero, perla o neutros suaves acordes a una ceremonia matutina.',
-    palette: ['#F8F9FA', '#5B7DB1', '#4A6B9C', '#23354D', '#7A8F6B'],
+      'Sugerimos tonos azul empolvado, azul marino, blanco perla o neutros suaves acordes a una ceremonia matutina.',
+    palette: ['#FFFFFF', '#4E6E9E', '#3D5A85', '#223349', '#7A8F6B'],
   },
 
   // Archivos multimedia (ubicados en la carpeta public/)
   media: {
     heroImage: '/images/portada.png',
+    previewImage: '/images/og-preview.png',
     audioFile: '/audio/melodia-boda.mp3',
-    // Fotos provisionales conectadas desde public/images/galeria/
     gallery: [
       {
         src: '/images/galeria/foto-1.jpeg',

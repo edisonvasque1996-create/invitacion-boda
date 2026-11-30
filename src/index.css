@@ -5,79 +5,103 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Cormorant Garamond', Georgia, serif;
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #F2F4F7;
-    color: #2C2C2C;
+    background-color: #F5F6F8;
+    color: #2B2B2B;
   }
 }
 
-/* Textura sutil de papel satinado blanco seda */
-.silk-paper-texture {
-  background-color: #F8F9FA;
+/* Textura sutil de tela de seda / satín en blanco perla (#F5F6F8) con suaves ondas de luz y sombra */
+.silk-satin-bg {
+  background-color: #F5F6F8;
   background-image:
-    radial-gradient(rgba(74, 107, 156, 0.055) 0.9px, transparent 0),
-    linear-gradient(125deg, rgba(255, 255, 255, 0.7) 0%, rgba(242, 244, 247, 0.45) 50%, rgba(255, 255, 255, 0.7) 100%);
-  background-size: 22px 22px, 100% 100%;
+    radial-gradient(ellipse 130% 45% at 15% 12%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 68%),
+    radial-gradient(ellipse 120% 48% at 88% 36%, rgba(226, 232, 240, 0.62) 0%, rgba(226, 232, 240, 0) 70%),
+    radial-gradient(ellipse 130% 50% at 22% 66%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 68%),
+    radial-gradient(ellipse 120% 45% at 82% 90%, rgba(222, 228, 238, 0.58) 0%, rgba(222, 228, 238, 0) 70%),
+    repeating-linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0.16) 0px,
+      rgba(255, 255, 255, 0.16) 2px,
+      rgba(78, 110, 158, 0.018) 2px,
+      rgba(78, 110, 158, 0.018) 4px
+    );
 }
 
-.pearl-backdrop-texture {
-  background-color: #F2F4F7;
-  background-image: radial-gradient(rgba(91, 125, 177, 0.07) 1px, transparent 0);
-  background-size: 18px 18px;
-}
-
-/* Sobre en azul empolvado con textura de papel fino */
-.envelope-blue-texture {
-  background-color: #4A6B9C;
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.08) 0.8px, transparent 0),
-    linear-gradient(155deg, #5B7DB1 0%, #4A6B9C 52%, #3D5B87 100%);
-  background-size: 16px 16px, 100% 100%;
-}
-
-/* Forro interior con patrón floral botánico azul y blanco estilo porcelana */
-.porcelain-lining {
+/* Papel algodón blanco (#FFFFFF) con grano sutil */
+.cotton-paper {
   background-color: #FFFFFF;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%234A6B9C' stroke-width='0.9' stroke-opacity='0.42'%3E%3Ccircle cx='48' cy='48' r='18' stroke-opacity='0.22'/%3E%3Cpath d='M48 20c4 8 4 16 0 24-4-8-4-16 0-24zM48 52c4 8 4 16 0 24-4-8-4-16 0-24zM20 48c8-4 16-4 24 0-8 4-16 4-24 0zM52 48c8-4 16-4 24 0-8 4-16 4-24 0z' fill='%235B7DB1' fill-opacity='0.14'/%3E%3Cpath d='M28 28c7 3 13 9 16 16-7-3-13-9-16-16zM68 28c-7 3-13 9-16 16 7-3 13-9 16-16zM28 68c7-3 13-9 16-16-7 3-13 9-16 16zM68 68c-7-3-13-9-16-16 7 3 13 9 16 16z' fill='%2323354D' fill-opacity='0.1'/%3E%3Ccircle cx='48' cy='48' r='3.5' fill='%234A6B9C' fill-opacity='0.35'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%235B7DB1' fill-opacity='0.28'/%3E%3Ccircle cx='82' cy='14' r='2' fill='%235B7DB1' fill-opacity='0.28'/%3E%3Ccircle cx='14' cy='82' r='2' fill='%235B7DB1' fill-opacity='0.28'/%3E%3Ccircle cx='82' cy='82' r='2' fill='%235B7DB1' fill-opacity='0.28'/%3E%3Cpath d='M14 26c3-4 6-4 9 0M73 26c3-4 6-4 9 0M14 70c3 4 6 4 9 0M73 70c3 4 6 4 9 0' stroke-opacity='0.32'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 96px 96px;
+  background-image: radial-gradient(rgba(78, 110, 158, 0.035) 0.8px, transparent 0);
+  background-size: 20px 20px;
 }
 
-/* Papel vegetal translúcido (vellum) */
-.vellum-card {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.84) 0%,
-    rgba(248, 249, 250, 0.74) 55%,
-    rgba(242, 244, 247, 0.82) 100%
-  );
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+/* Sobre en azul empolvado (#4E6E9E) con textura de papel mate */
+.envelope-matte-blue {
+  background-color: #4E6E9E;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.07) 0.75px, transparent 0),
+    radial-gradient(rgba(34, 51, 73, 0.1) 0.75px, transparent 0),
+    linear-gradient(155deg, #5A7BAE 0%, #4E6E9E 52%, #3D5A85 100%);
+  background-size: 14px 14px, 19px 19px, 100% 100%;
+  background-position: 0 0, 7px 9px, 0 0;
 }
 
-/* Silueta clásica / escalonada de tarjetería física */
-.stepped-card-clip {
+/* Forro interior Toile de Jouy: ilustración botánica/floral estilo porcelana en azul y blanco */
+.toile-porcelain-lining {
+  background-color: #FFFFFF;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%233D5A85' stroke-width='0.85' stroke-opacity='0.52'%3E%3Cpath d='M60 12c-8 14-8 28 0 42 8-14 8-28 0-42z' fill='%234E6E9E' fill-opacity='0.14'/%3E%3Cpath d='M60 66c-8 14-8 28 0 42 8-14 8-28 0-42z' fill='%234E6E9E' fill-opacity='0.14'/%3E%3Cpath d='M12 60c14-8 28-8 42 0-14 8-28 8-42 0z' fill='%234E6E9E' fill-opacity='0.14'/%3E%3Cpath d='M66 60c14-8 28-8 42 0-14 8-28 8-42 0z' fill='%234E6E9E' fill-opacity='0.14'/%3E%3Cpath d='M26 26c12 4 22 14 26 26-12-4-22-14-26-26zM94 26c-12 4-22 14-26 26 12-4 22-14 26-26zM26 94c12-4 22-14 26-26-12 4-22 14-26 26zM94 94c-12-4-22-14-26-26 12 4 22 14 26 26z' fill='%233D5A85' fill-opacity='0.1'/%3E%3Ccircle cx='60' cy='60' r='7' fill='%23FFFFFF' stroke='%233D5A85'/%3E%3Ccircle cx='60' cy='60' r='3' fill='%234E6E9E' fill-opacity='0.55'/%3E%3Cpath d='M18 16c6-6 14-6 18 0M84 16c6-6 14-6 18 0M18 104c6 6 14 6 18 0M84 104c6 6 14 6 18 0' stroke-opacity='0.38'/%3E%3Cpath d='M8 42c6 3 10 8 11 14M112 42c-6 3-10 8-11 14M8 78c6-3 10-8 11-14M112 78c-6-3-10-8-11-14' stroke-opacity='0.32'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 108px 108px;
+}
+
+/* Tarjeta translúcida tipo papel vegetal (Vellum) */
+.vellum-sheet {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Silueta clásica escalonada (die-cut) para tarjetas físicas */
+.die-cut-stepped {
   clip-path: polygon(
-    16px 0%,
-    calc(100% - 16px) 0%,
-    calc(100% - 16px) 16px,
-    100% 16px,
-    100% calc(100% - 16px),
-    calc(100% - 16px) calc(100% - 16px),
-    calc(100% - 16px) 100%,
-    16px 100%,
-    16px calc(100% - 16px),
-    0% calc(100% - 16px),
-    0% 16px,
-    16px 16px
+    18px 0%,
+    calc(100% - 18px) 0%,
+    calc(100% - 18px) 18px,
+    100% 18px,
+    100% calc(100% - 18px),
+    calc(100% - 18px) calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    18px 100%,
+    18px calc(100% - 18px),
+    0% calc(100% - 18px),
+    0% 18px,
+    18px 18px
   );
 }
 
-/* Soporte 3D real para la solapa del sobre en navegadores móviles */
+/* Silueta clásica pequeña para la etiqueta DRESS CODE */
+.die-cut-badge {
+  clip-path: polygon(
+    10px 0%,
+    calc(100% - 10px) 0%,
+    calc(100% - 10px) 8px,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 10px) calc(100% - 8px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    10px calc(100% - 8px),
+    0% calc(100% - 8px),
+    0% 8px,
+    10px 8px
+  );
+}
+
+/* Soporte 3D real para la solapa del sobre */
 .envelope-perspective {
   perspective: 1200px;
   -webkit-perspective: 1200px;
@@ -93,7 +117,7 @@
   -webkit-backface-visibility: hidden;
 }
 
-/* Destello sedoso sobre el sello blanco perla */
+/* Destello sutil sedoso en el sello de lacre blanco perla */
 @keyframes waxShimmer {
   0% {
     transform: translateX(-140%) rotate(25deg);

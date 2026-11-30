@@ -8,37 +8,37 @@ export default function DateCards({ date }) {
   ];
 
   return (
-    <section className="px-5 py-8 text-center">
+    <section className="px-5 py-6 text-center">
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.35 }}
         transition={{ duration: 0.7 }}
-        className="relative bg-white border border-steelBlue/40 p-1.5 shadow-cardLayer"
+        className="cotton-paper border border-steelBlue/45 p-1.5 shadow-cardLayer"
       >
-        <div className="border border-steelBlue/25 px-4 py-7 silk-paper-texture">
-          <p className="font-serif text-[11px] uppercase tracking-[0.28em] text-slateGray">
+        <div className="border border-steelBlue/20 px-4 py-6">
+          <p className="font-serif text-[10px] uppercase tracking-[0.28em] text-slateBlue">
             Reserva la fecha
           </p>
-          <h2 className="mt-1 font-script text-4xl text-navySlate">
+          <h2 className="mt-1 font-script text-4xl text-navyDeep">
             {date.dayOfWeek}
           </h2>
 
-          <div className="mt-6 grid grid-cols-3 gap-2.5">
+          <div className="mt-5 grid grid-cols-3 gap-2.5">
             {items.map((item, index) => (
               <motion.div
                 key={item.label}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.55, delay: index * 0.1 }}
-                className="bg-white border border-steelBlue/35 p-1 shadow-sm"
+                className="bg-silk/70 border border-steelBlue/35 p-1 shadow-sm"
               >
-                <div className="border border-steelBlue/20 py-4 px-1 flex flex-col items-center justify-center bg-pearl/55">
-                  <span className="font-serif text-2xl sm:text-[26px] font-medium text-navySlate tracking-wide">
+                <div className="border border-steelBlue/20 py-3.5 px-1 flex flex-col items-center justify-center bg-white">
+                  <span className="font-serif text-2xl font-medium text-navyDeep tracking-wide">
                     {item.value}
                   </span>
-                  <span className="mt-1.5 text-[9px] uppercase tracking-[0.24em] text-slateGray">
+                  <span className="mt-1 font-serif text-[10px] uppercase tracking-[0.22em] text-slateBlue">
                     {item.label}
                   </span>
                 </div>
