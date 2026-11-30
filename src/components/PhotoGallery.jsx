@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { WatercolorRoseCluster } from './BotanicalDecorations';
 
 export default function PhotoGallery({ photos }) {
   const [selectedIndex, setSelectedIndex] = useState(null);
@@ -22,13 +23,17 @@ export default function PhotoGallery({ photos }) {
   };
 
   return (
-    <section className="px-5 py-8">
+    <section className="relative px-5 py-8 overflow-hidden">
+      {/* Decoración floral acuarela en ambos lados de la galería */}
+      <WatercolorRoseCluster className="pointer-events-none absolute top-14 -left-10 w-36 h-36 opacity-50" />
+      <WatercolorRoseCluster className="pointer-events-none absolute bottom-4 -right-10 w-36 h-36 rotate-180 opacity-50" />
+
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.7 }}
-        className="text-center mb-6"
+        className="relative z-10 text-center mb-6"
       >
         <p className="font-serif text-[10px] uppercase tracking-[0.28em] text-dustyBlue">
           Recuerdos
@@ -41,8 +46,8 @@ export default function PhotoGallery({ photos }) {
       <div
         className={
           isSinglePhoto
-            ? 'max-w-[280px] mx-auto grid grid-cols-1'
-            : 'grid grid-cols-2 gap-3.5'
+            ? 'relative z-10 max-w-[280px] mx-auto grid grid-cols-1'
+            : 'relative z-10 grid grid-cols-2 gap-3.5'
         }
       >
         {photos.map((photo, index) => (

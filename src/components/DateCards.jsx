@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { WatercolorRoseCluster } from './BotanicalDecorations';
 
 export default function DateCards({ date }) {
   const items = [
@@ -8,23 +9,28 @@ export default function DateCards({ date }) {
   ];
 
   return (
-    <section className="px-5 py-6 text-center">
+    <section className="relative px-5 py-6 text-center overflow-hidden">
+      {/* Ramillete acuarela suave en la esquina inferior derecha */}
+      <WatercolorRoseCluster className="pointer-events-none absolute -bottom-8 -right-8 w-36 h-36 rotate-180 opacity-45" />
+
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.35 }}
         transition={{ duration: 0.7 }}
-        className="cotton-paper border border-steelBlue/45 p-1.5 shadow-cardLayer"
+        className="relative z-10 cotton-paper border border-steelBlue/45 p-1.5 shadow-cardLayer"
       >
-        <div className="border border-steelBlue/20 px-4 py-6">
-          <p className="font-serif text-[10px] uppercase tracking-[0.28em] text-slateBlue">
+        <div className="relative border border-steelBlue/20 px-4 py-6 overflow-hidden">
+          <WatercolorRoseCluster className="pointer-events-none absolute -top-10 -left-10 w-28 h-28 opacity-35" />
+
+          <p className="relative z-10 font-serif text-[10px] uppercase tracking-[0.28em] text-slateBlue">
             Reserva la fecha
           </p>
-          <h2 className="mt-1 font-script text-4xl text-navyDeep">
+          <h2 className="relative z-10 mt-1 font-script text-4xl text-navyDeep">
             {date.dayOfWeek}
           </h2>
 
-          <div className="mt-5 grid grid-cols-3 gap-2.5">
+          <div className="relative z-10 mt-5 grid grid-cols-3 gap-2.5">
             {items.map((item, index) => (
               <motion.div
                 key={item.label}

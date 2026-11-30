@@ -13,23 +13,11 @@ import CoupleStory from './components/CoupleStory';
 import PhotoGallery from './components/PhotoGallery';
 import Footer from './components/Footer';
 
-function getGuestPassFromUrl(defaultGuestName, defaultSeats) {
-  if (typeof window === 'undefined') {
-    return { guestName: defaultGuestName, seats: defaultSeats };
-  }
-
+function getGuestNameFromUrl(defaultGuestName) {
+  if (typeof window === 'undefined') return defaultGuestName;
   const params = new URLSearchParams(window.location.search);
   const rawName = params.get('invitado') || params.get('nombre');
-  const rawSeats = params.get('cupos') || params.get('pases');
-  const parsedSeats = Number.parseInt(rawSeats || '', 10);
-
-  return {
-    guestName: rawName?.trim() || defaultGuestName,
-    seats:
-      Number.isInteger(parsedSeats) && parsedSeats >= 1 && parsedSeats <= 10
-        ? parsedSeats
-        : defaultSeats,
-  };
+  return rawName?.trim() || defaultGuestName;
 }
 
 function App() {
@@ -38,11 +26,10 @@ function App() {
     weddingConfig.media.audioFile
   );
 
-  const guestPass = useMemo(
+  const guestName = useMemo(
     () =>
-      getGuestPassFromUrl(
-        weddingConfig.guestPass?.defaultGuestName ?? 'Querido Invitado',
-        weddingConfig.guestPass?.defaultSeats ?? 2
+      getGuestNameFromUrl(
+        weddingConfig.guestPass?.defaultGuestName ?? 'Querido Invitado'
       ),
     []
   );
@@ -61,8 +48,7 @@ function App() {
           initials={weddingConfig.couple.initials}
           partner1={weddingConfig.couple.partner1}
           partner2={weddingConfig.couple.partner2}
-          guestName={guestPass.guestName}
-          seats={guestPass.seats}
+          guestName={guestName}
           onOpen={play}
           onReveal={() => setIsEnvelopeOpen(true)}
         />
@@ -92,10 +78,10 @@ function App() {
             backgroundPhotos={backgroundPolaroids}
           />
 
-          {/* Sección 2 (cont.): Dress Code escalonado con etiqueta #223349 */}
+          {/* Código de Vestimenta: Formal */}
           <DressCode dressCode={weddingConfig.dressCode} />
 
-          {/* Sección 3: Cuenta regresiva + cartuchos blancos hacia la siguiente tarjeta */}
+          {/* Sección 3: Cuenta regresiva + cartuchos blancos */}
           <Countdown targetDateIso={weddingConfig.date.iso} />
 
           <CoupleStory

@@ -1,6 +1,9 @@
 import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
-import { CallaLilyBouquet } from './BotanicalDecorations';
+import {
+  CallaLilyBouquet,
+  WatercolorRoseCluster,
+} from './BotanicalDecorations';
 
 export default function HeroSection({
   couple,
@@ -10,7 +13,12 @@ export default function HeroSection({
   isEnvelopeOpen,
 }) {
   return (
-    <section className="relative px-4 pt-6 pb-10 overflow-hidden">
+    <section className="relative px-4 pt-6 pb-8 overflow-hidden">
+      {/* Flores acuarela suaves en las esquinas superiores vacías de la portada */}
+      <WatercolorRoseCluster className="pointer-events-none absolute -top-6 -left-10 w-44 h-44 opacity-80" />
+      <span className="pointer-events-none absolute top-5 right-6 font-script text-2xl text-steelBlue/60">
+        {couple.initials}
+      </span>
       {/* Parte superior: Sobre abierto en azul empolvado revelando el forro floral porcelana */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}

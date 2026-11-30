@@ -6,10 +6,9 @@ export const weddingConfig = {
     initials: 'E & E',
   },
 
-  // Pase personalizado debajo del sobre (soporta ?invitado=Nombre&cupos=2 en la URL)
+  // Pase personalizado debajo del sobre (soporta ?invitado=Nombre en la URL)
   guestPass: {
     defaultGuestName: 'Querido Invitado',
-    defaultSeats: 2,
   },
 
   // Fecha y hora exacta (Formato ISO para el contador y tarjetas)
@@ -88,10 +87,7 @@ export const weddingConfig = {
   dressCode: {
     badge: 'DRESS CODE',
     title: 'Código de Vestimenta',
-    label: 'FORMAL · ELEGANTE DE DÍA',
-    description:
-      'Sugerimos tonos azul empolvado, azul marino, blanco perla o neutros suaves acordes a una ceremonia matutina.',
-    palette: ['#FFFFFF', '#4E6E9E', '#3D5A85', '#223349', '#7A8F6B'],
+    label: 'FORMAL',
   },
 
   // Archivos multimedia (ubicados en la carpeta public/)
@@ -102,7 +98,23 @@ export const weddingConfig = {
     gallery: [
       {
         src: '/images/galeria/foto-1.jpeg',
-        alt: 'Edison y Estefy',
+        alt: 'Edison y Estefy 1',
+      },
+      {
+        src: '/images/galeria/foto-2.jpeg',
+        alt: 'Edison y Estefy 2',
+      },
+      {
+        src: '/images/galeria/foto-3.jpeg',
+        alt: 'Edison y Estefy 3',
+      },
+      {
+        src: '/images/galeria/foto-4.jpeg',
+        alt: 'Edison y Estefy 4',
+      },
+      {
+        src: '/images/galeria/foto-5.jpg',
+        alt: 'Edison y Estefy 5',
       },
     ],
   },

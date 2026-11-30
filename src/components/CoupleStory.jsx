@@ -1,4 +1,8 @@
 import { motion } from 'framer-motion';
+import {
+  BotanicalDividerSprig,
+  WatercolorRoseCluster,
+} from './BotanicalDecorations';
 
 export default function CoupleStory({ quote, story }) {
   return (
@@ -10,19 +14,22 @@ export default function CoupleStory({ quote, story }) {
         transition={{ duration: 0.75 }}
         className="cotton-paper border border-steelBlue/45 p-1.5 shadow-cardLayer"
       >
-        <div className="border border-steelBlue/20 px-6 py-8">
-          <div className="mb-8">
-            <div className="w-10 h-[1px] bg-steelBlue/55 mx-auto mb-5" />
+        <div className="relative border border-steelBlue/20 px-6 py-8 overflow-hidden">
+          <WatercolorRoseCluster className="pointer-events-none absolute -top-10 -right-10 w-32 h-32 rotate-90 opacity-35" />
+          <WatercolorRoseCluster className="pointer-events-none absolute -bottom-10 -left-10 w-32 h-32 -rotate-90 opacity-35" />
+
+          <div className="relative z-10 mb-7">
+            <BotanicalDividerSprig className="w-40 h-8 mx-auto mb-3 opacity-85" />
             <blockquote className="font-serif italic text-2xl leading-relaxed text-charcoal">
               {quote.text}
             </blockquote>
             <p className="mt-3 font-serif text-[10px] uppercase tracking-[0.28em] text-slateBlue">
               {quote.author}
             </p>
-            <div className="w-10 h-[1px] bg-steelBlue/55 mx-auto mt-5" />
+            <BotanicalDividerSprig className="w-40 h-8 mx-auto mt-3 opacity-85" />
           </div>
 
-          <div>
+          <div className="relative z-10">
             <p className="font-serif text-[10px] uppercase tracking-[0.28em] text-dustyBlue">
               Nosotros
             </p>

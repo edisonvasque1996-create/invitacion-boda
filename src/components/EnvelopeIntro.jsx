@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { WatercolorRoseCluster } from './BotanicalDecorations';
 
 export default function EnvelopeIntro({
   initials,
   partner1,
   partner2,
   guestName,
-  seats,
   onOpen,
   onReveal,
 }) {
@@ -70,13 +70,30 @@ export default function EnvelopeIntro({
           }}
           className="fixed inset-0 z-50 flex flex-col items-center justify-center silk-satin-bg px-5 overflow-hidden select-none"
         >
+          {/* Marco floral acuarela en las esquinas vacías (estilo lámina editorial) */}
+          <div className="pointer-events-none fixed inset-0 mx-auto max-w-[430px] overflow-hidden">
+            {/* Esquina superior izquierda */}
+            <WatercolorRoseCluster className="absolute -top-6 -left-8 w-56 h-56 opacity-90 drop-shadow-sm" />
+
+            {/* Monograma caligráfico sutil arriba a la derecha */}
+            <span className="absolute top-6 right-6 font-script text-2xl text-steelBlue/60 tracking-wider">
+              {initials}
+            </span>
+
+            {/* Esquina inferior izquierda */}
+            <WatercolorRoseCluster className="absolute -bottom-8 -left-8 w-52 h-52 -rotate-90 opacity-85 drop-shadow-sm" />
+
+            {/* Esquina inferior derecha */}
+            <WatercolorRoseCluster className="absolute -bottom-8 -right-8 w-44 h-44 rotate-180 opacity-80 drop-shadow-sm" />
+          </div>
+
           {/* Encabezado: EDISON & ESTEFY con iniciales E en caligrafía */}
           <motion.div
             animate={
               isOpening ? { opacity: 0, y: -12 } : { opacity: 1, y: 0 }
             }
             transition={{ duration: 0.45 }}
-            className="relative z-20 mb-8 text-center"
+            className="relative z-20 mb-7 text-center"
           >
             <div className="flex items-baseline justify-center gap-2.5 flex-wrap">
               {renderInitialHeading(partner1)}
@@ -88,7 +105,7 @@ export default function EnvelopeIntro({
           </motion.div>
 
           {/* Sobre horizontal realista en azul empolvado (#4E6E9E) */}
-          <div className="relative w-full max-w-[350px] aspect-[1.45/1] envelope-perspective">
+          <div className="relative z-20 w-full max-w-[342px] aspect-[1.45/1] envelope-perspective">
             {/* Luz suave blanca-perla al abrir la solapa */}
             <motion.div
               aria-hidden="true"
@@ -153,21 +170,18 @@ export default function EnvelopeIntro({
 
               {/* Pliegues triangulares sombreados frontales */}
               <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-[4px]">
-                {/* Solapa izquierda */}
                 <div
                   className="absolute inset-y-0 left-0 w-[55%] bg-[#476797]"
                   style={{
                     clipPath: 'polygon(0 0, 100% 50%, 0 100%)',
                   }}
                 />
-                {/* Solapa derecha */}
                 <div
                   className="absolute inset-y-0 right-0 w-[55%] bg-[#3F5E8C]"
                   style={{
                     clipPath: 'polygon(100% 0, 0 50%, 100% 100%)',
                   }}
                 />
-                {/* Solapa inferior frontal */}
                 <div
                   className="absolute inset-x-0 bottom-0 h-[62%] bg-[#5475A6] drop-shadow-[0_-6px_14px_rgba(34,51,73,0.28)]"
                   style={{
@@ -175,7 +189,6 @@ export default function EnvelopeIntro({
                   }}
                 />
 
-                {/* Ribete fino en el pliegue inferior */}
                 <svg
                   viewBox="0 0 100 62"
                   preserveAspectRatio="none"
@@ -189,7 +202,6 @@ export default function EnvelopeIntro({
                   />
                 </svg>
 
-                {/* Texto pequeño en blanco dentro de la solapa inferior */}
                 <motion.p
                   animate={isOpening ? { opacity: 0 } : { opacity: 0.92 }}
                   transition={{ duration: 0.3 }}
@@ -214,7 +226,6 @@ export default function EnvelopeIntro({
                 }}
                 className="pointer-events-none absolute inset-x-0 top-0 h-[58%] preserve-3d"
               >
-                {/* Cara exterior azul empolvado */}
                 <div
                   className="absolute inset-0 backface-hidden envelope-matte-blue drop-shadow-[0_10px_18px_rgba(34,51,73,0.34)]"
                   style={{
@@ -235,7 +246,6 @@ export default function EnvelopeIntro({
                   </svg>
                 </div>
 
-                {/* Cara interior porcelana azul y blanco */}
                 <div
                   className="absolute inset-0 backface-hidden toile-porcelain-lining"
                   style={{
@@ -291,7 +301,6 @@ export default function EnvelopeIntro({
                       'radial-gradient(circle at 30% 26%, #FFFFFF 0%, #F1F4F8 54%, #DCE2EC 100%)',
                   }}
                 >
-                  {/* Borde interior en relieve */}
                   <span className="absolute inset-1.5 rounded-full border border-slateBlue/25 shadow-[inset_0_1px_3px_rgba(34,51,73,0.16)]" />
                   <span className="pointer-events-none absolute inset-y-0 w-7 bg-white/65 blur-[2px] wax-shimmer" />
                   <span className="relative font-script text-xl text-navyDeep tracking-wide">
@@ -302,19 +311,19 @@ export default function EnvelopeIntro({
             </div>
           </div>
 
-          {/* Pie: Nombre del invitado en caligrafía + cupos reservados */}
+          {/* Pie: Nombre del invitado en caligrafía + texto sin cantidad */}
           <motion.div
             animate={
               isOpening ? { opacity: 0, y: 10 } : { opacity: 1, y: 0 }
             }
             transition={{ duration: 0.4 }}
-            className="mt-8 text-center px-2"
+            className="relative z-20 mt-7 text-center px-4"
           >
             <p className="font-script text-4xl text-navyDeep leading-tight">
               {guestName}
             </p>
             <p className="mt-2 font-serif text-[11px] uppercase tracking-[0.24em] text-slateBlue">
-              HEMOS RESERVADO ( {seats} ) {seats === 1 ? 'CUPO' : 'CUPOS'} PARA TI
+              HEMOS RESERVADO CUPOS PARA TI
             </p>
           </motion.div>
 
