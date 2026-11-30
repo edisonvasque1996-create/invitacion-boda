@@ -62,7 +62,7 @@ export const weddingConfig = {
     items: [
       {
         step: '01',
-        time: '09:00 AM',
+        time: '09:30 AM',
         title: 'Ceremonia Civil',
         location: 'Registro Civil de Pomasqui · Quito',
         description:
