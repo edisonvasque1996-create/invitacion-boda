@@ -1,31 +1,74 @@
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { WatercolorRoseCluster } from './BotanicalDecorations';
 
 export default function PhotoGallery({ photos }) {
-  const [selectedIndex, setSelectedIndex] = useState(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+
+  const total = photos?.length || 0;
+
+  const paginate = useCallback((newDirection) => {
+    if (total <= 1) return;
+    setDirection(newDirection);
+    setCurrentIndex((prev) => {
+      let next = prev + newDirection;
+      if (next < 0) next = total - 1;
+      if (next >= total) next = 0;
+      return next;
+    });
+  }, [total]);
+
+  const goToSlide = (index) => {
+    setDirection(index > currentIndex ? 1 : -1);
+    setCurrentIndex(index);
+  };
+
+  // Autoplay suave cuando no está en pantalla completa
+  useEffect(() => {
+    if (isLightboxOpen || total <= 1) return;
+    const timer = setInterval(() => {
+      paginate(1);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [isLightboxOpen, total, paginate]);
 
   if (!photos || photos.length === 0) return null;
 
-  const isSinglePhoto = photos.length === 1;
-  const openLightbox = (index) => setSelectedIndex(index);
-  const closeLightbox = () => setSelectedIndex(null);
-
-  const showPrev = (e) => {
-    e.stopPropagation();
-    setSelectedIndex((prev) => (prev === 0 ? photos.length - 1 : prev - 1));
-  };
-
-  const showNext = (e) => {
-    e.stopPropagation();
-    setSelectedIndex((prev) => (prev === photos.length - 1 ? 0 : prev + 1));
+  const slideVariants = {
+    enter: (dir) => ({
+      x: dir > 0 ? 120 : -120,
+      opacity: 0,
+      scale: 0.94,
+    }),
+    center: {
+      zIndex: 1,
+      x: 0,
+      opacity: 1,
+      scale: 1,
+      transition: {
+        x: { type: 'spring', stiffness: 260, damping: 28 },
+        opacity: { duration: 0.35 },
+      },
+    },
+    exit: (dir) => ({
+      zIndex: 0,
+      x: dir > 0 ? -120 : 120,
+      opacity: 0,
+      scale: 0.94,
+      transition: {
+        x: { type: 'spring', stiffness: 260, damping: 28 },
+        opacity: { duration: 0.3 },
+      },
+    }),
   };
 
   return (
     <section className="relative px-5 py-8 overflow-hidden">
-      {/* Decoración floral acuarela en ambos lados de la galería */}
-      <WatercolorRoseCluster className="pointer-events-none absolute top-14 -left-10 w-36 h-36 opacity-50" />
+      {/* Decoración floral acuarela */}
+      <WatercolorRoseCluster className="pointer-events-none absolute top-10 -left-10 w-36 h-36 opacity-50" />
       <WatercolorRoseCluster className="pointer-events-none absolute bottom-4 -right-10 w-36 h-36 rotate-180 opacity-50" />
 
       <motion.div
@@ -43,61 +86,114 @@ export default function PhotoGallery({ photos }) {
         </h2>
       </motion.div>
 
-      <div
-        className={
-          isSinglePhoto
-            ? 'relative z-10 max-w-[280px] mx-auto grid grid-cols-1'
-            : 'relative z-10 grid grid-cols-2 gap-3.5'
-        }
-      >
-        {photos.map((photo, index) => (
-          <motion.button
-            key={`${photo.src}-${index}`}
-            type="button"
-            onClick={() => openLightbox(index)}
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, delay: (index % 2) * 0.12 }}
-            className="group bg-white p-2 pb-6 border border-steelBlue/35 shadow-polaroid cursor-pointer focus:outline-none active:scale-[0.99] transition-transform"
-          >
-            <div className="relative aspect-[3/4] overflow-hidden bg-silk border border-steelBlue/20">
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+      {/* Contenedor del Carrusel Estilo Marco Polaroid de Lujo */}
+      <div className="relative z-10 max-w-[320px] mx-auto">
+        <div className="relative bg-white p-3 pb-7 border border-steelBlue/35 shadow-polaroid rounded-sm">
+          {/* Ventana de imagen con proporción 4:5 */}
+          <div className="relative aspect-[4/5] overflow-hidden bg-silk border border-steelBlue/20 rounded-xs">
+            <AnimatePresence initial={false} custom={direction}>
+              <motion.img
+                key={currentIndex}
+                src={photos[currentIndex].src}
+                alt={photos[currentIndex].alt || `Foto ${currentIndex + 1}`}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                className="absolute inset-0 w-full h-full object-cover cursor-pointer"
+                onClick={() => setIsLightboxOpen(true)}
               />
-              <div className="absolute inset-0 bg-navyDeep/0 transition-colors duration-300 group-hover:bg-navyDeep/10" />
+            </AnimatePresence>
+
+            {/* Botón flotante para ampliar */}
+            <button
+              type="button"
+              onClick={() => setIsLightboxOpen(true)}
+              aria-label="Ver en pantalla completa"
+              className="absolute top-2.5 right-2.5 z-20 flex items-center justify-center w-8 h-8 rounded-full bg-navyDeep/65 text-white backdrop-blur-xs hover:bg-navyDeep transition-colors"
+            >
+              <Maximize2 className="w-3.5 h-3.5" strokeWidth={1.75} />
+            </button>
+          </div>
+
+          {/* Controles de navegación laterales */}
+          {total > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() => paginate(-1)}
+                aria-label="Foto anterior"
+                className="absolute left-[-16px] top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-9 h-9 rounded-full bg-white border border-steelBlue/35 text-navyDeep shadow-md hover:bg-silk active:scale-95 transition-all"
+              >
+                <ChevronLeft className="w-5 h-5" strokeWidth={1.8} />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => paginate(1)}
+                aria-label="Foto siguiente"
+                className="absolute right-[-16px] top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-9 h-9 rounded-full bg-white border border-steelBlue/35 text-navyDeep shadow-md hover:bg-silk active:scale-95 transition-all"
+              >
+                <ChevronRight className="w-5 h-5" strokeWidth={1.8} />
+              </button>
+            </>
+          )}
+
+          {/* Indicadores / Paginación en puntos finos */}
+          {total > 1 && (
+            <div className="mt-4 flex items-center justify-center gap-2">
+              {photos.map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => goToSlide(idx)}
+                  aria-label={`Ir a la foto ${idx + 1}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    idx === currentIndex
+                      ? 'w-6 bg-navyDeep'
+                      : 'w-1.5 bg-steelBlue/35 hover:bg-steelBlue/60'
+                  }`}
+                />
+              ))}
             </div>
-          </motion.button>
-        ))}
+          )}
+
+          {/* Contador sutil */}
+          <p className="text-center font-serif text-[11px] uppercase tracking-[0.2em] text-slateBlue mt-2">
+            {currentIndex + 1} de {total}
+          </p>
+        </div>
       </div>
 
+      {/* Visor Modal a Pantalla Completa (Lightbox) */}
       <AnimatePresence>
-        {selectedIndex !== null && (
+        {isLightboxOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            onClick={closeLightbox}
+            onClick={() => setIsLightboxOpen(false)}
             className="fixed inset-0 z-50 flex items-center justify-center bg-navyDeep/92 backdrop-blur-sm p-4"
           >
             <button
               type="button"
-              onClick={closeLightbox}
+              onClick={() => setIsLightboxOpen(false)}
               aria-label="Cerrar imagen"
               className="absolute top-5 right-5 flex items-center justify-center w-11 h-11 text-silk/85 hover:text-white transition-colors"
             >
               <X className="w-6 h-6" strokeWidth={1.5} />
             </button>
 
-            {photos.length > 1 && (
+            {total > 1 && (
               <>
                 <button
                   type="button"
-                  onClick={showPrev}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    paginate(-1);
+                  }}
                   aria-label="Foto anterior"
                   className="absolute left-2 sm:left-6 flex items-center justify-center w-11 h-11 text-silk/85 hover:text-white transition-colors"
                 >
@@ -106,7 +202,10 @@ export default function PhotoGallery({ photos }) {
 
                 <button
                   type="button"
-                  onClick={showNext}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    paginate(1);
+                  }}
                   aria-label="Foto siguiente"
                   className="absolute right-2 sm:right-6 flex items-center justify-center w-11 h-11 text-silk/85 hover:text-white transition-colors"
                 >
@@ -116,19 +215,19 @@ export default function PhotoGallery({ photos }) {
             )}
 
             <motion.img
-              key={photos[selectedIndex].src}
-              src={photos[selectedIndex].src}
-              alt={photos[selectedIndex].alt}
-              initial={{ opacity: 0, scale: 0.96 }}
+              key={photos[currentIndex].src}
+              src={photos[currentIndex].src}
+              alt={photos[currentIndex].alt || `Foto ${currentIndex + 1}`}
+              initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
+              exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
               className="max-h-[82dvh] max-w-full object-contain shadow-2xl border-4 border-white"
             />
 
             <span className="absolute bottom-6 font-serif text-xs tracking-[0.25em] text-silk/80">
-              {selectedIndex + 1} / {photos.length}
+              {currentIndex + 1} / {total}
             </span>
           </motion.div>
         )}
