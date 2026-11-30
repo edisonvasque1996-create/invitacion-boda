@@ -322,8 +322,8 @@ export default function EnvelopeIntro({
             <p className="font-script text-4xl text-navyDeep leading-tight">
               {guestName}
             </p>
-            <p className="mt-2 font-serif text-[11px] uppercase tracking-[0.24em] text-slateBlue">
-              HEMOS RESERVADO CUPOS PARA TI
+            <p className="mt-3 font-serif italic text-sm text-slateBlue leading-relaxed max-w-[280px] mx-auto text-center">
+              Lo que Dios une con amor, nada lo separa. Edison y Estefy te invitan a celebrar el día en que unimos nuestras vidas en una sola historia.
             </p>
           </motion.div>
 

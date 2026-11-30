@@ -13,12 +13,12 @@ export const weddingConfig = {
 
   // Fecha y hora exacta (Formato ISO para el contador y tarjetas)
   date: {
-    iso: '2026-12-11T09:00:00',
+    iso: '2026-12-11T09:30:00',
     day: '11',
     month: 'Diciembre',
     year: '2026',
     dayOfWeek: 'Viernes',
-    time: '09:00 AM',
+    time: '09:30 AM',
     city: 'Quito, Ecuador',
   },
 
@@ -46,7 +46,7 @@ export const weddingConfig = {
     sectionTitle: 'Ceremonia',
     title: 'Ceremonia Civil',
     venue: 'Registro Civil de Pomasqui',
-    time: '09:00 AM',
+    time: '09:30 AM',
     address: 'Registro Civil de Pomasqui · Quito, Ecuador',
     note: 'Agradecemos llegar 15 minutos antes de la hora indicada.',
     mapsUrl: 'https://maps.app.goo.gl/vXp4DZ9YXpb7HS679',
@@ -79,6 +79,7 @@ export const weddingConfig = {
         description:
           'Compartiremos un pequeño brindis y bocadillos para celebrar juntos este gran paso.',
         icon: 'toast',
+        mapsUrl: 'https://maps.app.goo.gl/PdQ7GTcvtckwvDqd6',
       },
     ],
   },

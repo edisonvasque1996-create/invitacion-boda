@@ -185,7 +185,10 @@ export default function EventDetails({
                 {/* Botón píldora UBICACIÓN para Recepción */}
                 <div className="mt-5 flex flex-col items-center gap-2">
                   <a
-                    href="https://www.google.com/maps/search/?api=1&query=Pomasqui+Barrio+San+Jose+calle+Buen+Pastor+Quito"
+                    href={
+                      receptionItem.mapsUrl ||
+                      'https://maps.app.goo.gl/PdQ7GTcvtckwvDqd6'
+                    }
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center min-w-[180px] rounded-full border border-navyDeep bg-transparent px-7 py-2.5 font-serif text-[11px] uppercase tracking-[0.26em] text-navyDeep transition-colors duration-300 hover:bg-navyDeep hover:text-white active:scale-[0.98]"
@@ -196,14 +199,18 @@ export default function EventDetails({
                   <button
                     type="button"
                     onClick={() =>
-                      handleCopy(receptionItem.location, setCopiedAddress)
+                      handleCopy(
+                        receptionItem.mapsUrl || receptionItem.location,
+                        setCopiedAddress,
+                        receptionItem.mapsUrl
+                      )
                     }
                     className="inline-flex items-center gap-1.5 text-[11px] text-slateBlue hover:text-navyDeep transition-colors cursor-pointer"
                   >
                     {copiedAddress ? (
                       <>
                         <Check className="w-3 h-3 text-sage" strokeWidth={2} />
-                        <span>¡Dirección copiada!</span>
+                        <span>¡Enlace copiado!</span>
                       </>
                     ) : (
                       <>
@@ -211,7 +218,7 @@ export default function EventDetails({
                           className="w-3 h-3 text-dustyBlue"
                           strokeWidth={1.6}
                         />
-                        <span>Copiar dirección del brindis</span>
+                        <span>Copiar enlace de ubicación</span>
                       </>
                     )}
                   </button>
